@@ -2,18 +2,36 @@ import { useEffect, useState } from "react";
 import BookCard from "./components/BookCard";
 import "./App.css";
 
-function App() {
+export default function App() {
   const [books, setBooks] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const bookIDs = ["9781617294136", "9781789957645"];
-    Promise.all(
-      bookIDs.map((id) =>
-        fetch(`https://api.itbook.store/1.0/books/${id}`).then((res) =>
-          res.json()
-        )
-      )
-    ).then(setBooks);
+    async function load() {
+      try {
+        const listRes = await fetch("https://api.itbook.store/1.0/new");
+        const listData = await listRes.json();
+
+        const topTwo = (listData?.books || []).slice(0, 2).map((b) => b.isbn13);
+
+        const details = await Promise.all(
+          topTwo.map(async (id) => {
+            const r = await fetch(`https://api.itbook.store/1.0/books/${id}`);
+            const d = await r.json();
+
+            return d?.error === "0" ? d : null;
+          })
+        );
+
+        setBooks(details.filter(Boolean));
+      } catch (e) {
+        console.error("Failed to load books:", e);
+        setBooks([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
   }, []);
 
   return (
@@ -24,9 +42,12 @@ function App() {
 
       <main>
         <div className="book-grid">
-          {books.map((book) => (
-            <BookCard key={book.isbn13} book={book} />
-          ))}
+          {loading && <div className="book-card">Loading…</div>}
+
+          {!loading &&
+            books.map((book) => <BookCard key={book.isbn13} book={book} />)}
+
+          {/* Keep Add the same size as cards */}
           <div className="book-card add-button">Add +</div>
         </div>
       </main>
@@ -37,5 +58,3 @@ function App() {
     </div>
   );
 }
-
-export default App;
