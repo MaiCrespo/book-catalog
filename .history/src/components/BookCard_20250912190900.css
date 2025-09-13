@@ -1,0 +1,14 @@
+.book-card {
+  width: 200px;
+  height: 350px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.book-card img {
+  height: 150px;
+  object-fit: contain;
+}

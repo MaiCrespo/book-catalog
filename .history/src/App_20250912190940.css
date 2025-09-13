@@ -1,0 +1,38 @@
+body,
+html,
+#root {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+header,
+footer {
+  background-color: #222;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+main {
+  padding: 2rem;
+}
+
+.book-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.add-button {
+  width: 200px;
+  height: 350px;
+  background-color: #4caf50;
+  color: white;
+  font-size: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
