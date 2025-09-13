@@ -3,12 +3,12 @@ html,
 #root {
   margin: 0;
   padding: 0;
-  font-family: sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 header,
 footer {
-  background-color: #222;
+  background-color: #370159;
   color: white;
   padding: 1rem;
   text-align: center;
